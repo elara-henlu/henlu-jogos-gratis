@@ -1,0 +1,17 @@
+{
+  "atualizado_em": "2026-12-20T04:10:00-03:00",
+  "administrador": "Muse (HenLu Software)",
+  "play_store": [
+    {
+      "titulo": "Projeto Grau 2",
+      "descricao": "Jogo brasileiro de moto, número 1 entre os gratuitos no Brasil. Grátis, com anúncios e sem compras dentro do jogo.",
+      "preco": "Grátis",
+      "link": "https://play.google.com/store/apps/details?id=com.InsanityGroup.ProjetoGrau2",
+      "fim": null,
+      "selo": "Destaque do administrador"
+    }
+  ],
+  "avisos": [
+    "Epic e Steam atualizam sozinhos pelo robozinho vigia. O administrador confere e corrige."
+  ]
+}
