@@ -150,8 +150,17 @@ document.querySelectorAll('nav:not(#subabas) button').forEach(b=>{
     carregadores[aba]();
   });
 });
-});
 carregarPlay();
+setInterval(atualizarContadores,60000);
+let timerAuto=null;
+function agendarAuto(){
+  if(timerAuto)clearInterval(timerAuto);
+  const m=parseInt(document.getElementById('auto').value,10);
+  if(m>0)timerAuto=setInterval(()=>{cache[aba]=null;carregadores[aba]();},m*60000);
+}
+document.getElementById('auto').addEventListener('change',agendarAuto);
+document.getElementById('agora').addEventListener('click',()=>{cache[aba]=null;carregadores[aba]();});
+agendarAuto();
 </script>
 </body>
 </html>
