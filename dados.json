@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-20T04:42:00-03:00",
+  "atualizado_em": "2026-12-20T13:45:00-03:00",
   "administrador": "Muse (HenLu Software)",
   "regra": "Play Store: só jogo pago que ficou grátis ou entrou em promoção por tempo limitado. Jogo grátis de nascença não entra.",
   "play_store": [
@@ -17,7 +17,7 @@
       "titulo": "Defense Legend 4 HD: Sci-fi TD",
       "descricao": "Defesa de torre futurista. Era pago e está grátis por tempo limitado.",
       "preco": "R$ 0,00",
-      "precoAntigo": "R$ 1,99",
+      "precoAntigo": "R$ 8,99",
       "link": "https://play.google.com/store/apps/details?id=com.Gcenter.Defenselegend4.HD.TowerDefense.TD",
       "fim": "2026-12-24T23:59:00-03:00",
       "selo": "Pago que ficou grátis",
@@ -27,7 +27,7 @@
       "titulo": "King of Defense 2: TD Premium",
       "descricao": "Versão premium do defesa de torre, com heróis e feras. Era pago e está grátis por tempo limitado.",
       "preco": "R$ 0,00",
-      "precoAntigo": "R$ 2,89",
+      "precoAntigo": "R$ 14,99",
       "link": "https://play.google.com/store/apps/details?id=com.Gcenter.KingofDefense2.towerdefense.TD.premium",
       "fim": "2026-12-30T23:59:00-03:00",
       "selo": "Pago que ficou grátis",
@@ -37,7 +37,7 @@
       "titulo": "SciFi Survivor Premium",
       "descricao": "Sobrevivência futurista contra hordas, versão premium sem anúncios. Era pago e está grátis por tempo limitado.",
       "preco": "R$ 0,00",
-      "precoAntigo": "R$ 0,99",
+      "precoAntigo": "R$ 4,89",
       "link": "https://play.google.com/store/apps/details?id=com.Gcenter.SciFi.Survivor.io.Firenow.premium",
       "fim": "2026-12-30T23:59:00-03:00",
       "selo": "Pago que ficou grátis",
@@ -46,7 +46,7 @@
     {
       "titulo": "King of Defense Premium",
       "descricao": "Defesa de torre premium, herói e mascote liberados. Era pago e está grátis por tempo limitado.",
-      "precoAntigo": "R$ 2,99",
+      "precoAntigo": "R$ 13,99",
       "preco": "R$ 0,00",
       "link": "https://play.google.com/store/apps/details?id=com.gcenter.kingofdefense.merge.tower.td",
       "fim": "2026-12-29T23:59:00-03:00",
@@ -56,7 +56,7 @@
     {
       "titulo": "Undead Slayer: Offline Premium",
       "descricao": "RPG de sobrevivência contra hordas de mortos-vivos, offline. Era pago e está grátis por tempo limitado.",
-      "precoAntigo": "R$ 0,99",
+      "precoAntigo": "R$ 5,49",
       "preco": "R$ 0,00",
       "link": "https://play.google.com/store/apps/details?id=com.undeadslayer.afour.epl.gp",
       "fim": null,
