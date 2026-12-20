@@ -124,19 +124,19 @@ async function carregarSteam(){
     const top=d.filter(j=>parseFloat(j.savings)>=80&&j.steamAppID).slice(0,12);
     cache.steam=[];
     for(const j of top){
-      let preco='',antigo='';
+      let preco='',antigo='',desconto=0;
       try{
         const r=await(await fetch('https://store.steampowered.com/api/appdetails?appids='+j.steamAppID+'&cc=BR&filters=price_overview')).json();
         const p=r[j.steamAppID]&&r[j.steamAppID].data&&r[j.steamAppID].data.price_overview;
-        if(p){preco=p.final_formatted||'R$ 0,00';antigo=p.initial_formatted||'';}
+        if(p){preco=p.final_formatted||'R$ 0,00';antigo=p.initial_formatted||'';desconto=p.discount_percent||0;}
       }catch(e){}
       if(!preco)continue;
       cache.steam.push({
         titulo:j.title,
-        descricao:'Promoção na Steam com '+Math.round(parseFloat(j.savings))+'% de desconto.',
+        descricao:'Promoção na Steam com '+desconto+'% de desconto.',
         imagem:j.thumb||'',preco:preco,precoAntigo:antigo,fim:null,
-        link:'https://www.cheapshark.com/redirect?dealID='+j.dealID,
-        selo:Math.round(parseFloat(j.savings))+'% OFF'
+        link:'https://store.steampowered.com/app/'+j.steamAppID,
+        selo:desconto+'% OFF'
       });
     }
   }catch(e){cache.steam=[];}
@@ -150,6 +150,7 @@ document.querySelectorAll('nav:not(#subabas) button').forEach(b=>{
     carregadores[aba]();
   });
 });
+function atualizarContadores(){if(cache[aba])carregadores[aba]();}
 carregarPlay();
 setInterval(atualizarContadores,60000);
 let timerAuto=null;
