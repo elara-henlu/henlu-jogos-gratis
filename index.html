@@ -39,11 +39,15 @@
   <button data-aba="epic">Epic Games</button>
   <button data-aba="steam">Steam</button>
 </nav>
+<nav id="subabas" style="padding-top:0">
+  <button data-sub="gratis" class="ativo">Grátis na promoção</button>
+  <button data-sub="promocao">Em promoção</button>
+</nav>
 <main id="lista"><div class="vazio">Carregando…</div></main>
 <footer>HenLu Software · Inovação que conecta pessoas<br>Confira sempre o preço final na loja antes de baixar.</footer>
 <script>
 const lista=document.getElementById('lista');
-let aba='play';
+let aba='play';let sub='gratis';
 const cache={};
 
 function prazoTexto(fim){
@@ -65,12 +69,14 @@ function mostrar(jogos,vazio){
   lista.innerHTML=jogos.length?jogos.map(cartao).join(''):'<div class="vazio">'+vazio+'</div>';
 }
 async function carregarPlay(){
-  if(cache.play)return mostrar(cache.play,'Nada por aqui agora. O administrador está de olho.');
-  try{
-    const d=await(await fetch('dados.json?v='+Date.now())).json();
-    cache.play=d.play_store||[];
-  }catch(e){cache.play=[];}
-  mostrar(cache.play,'Nada por aqui agora. O administrador está de olho.');
+  if(!cache.play){
+    try{
+      const d=await(await fetch('dados.json?v='+Date.now())).json();
+      cache.play=d.play_store||[];
+    }catch(e){cache.play=[];}
+  }
+  const jogos=cache.play.filter(j=>(j.tipo||'gratis')===sub);
+  mostrar(jogos,sub==='gratis'?'Nenhum jogo pago grátis agora. O administrador está de olho.':'Nenhuma promoção agora. O administrador está de olho.');
 }
 async function carregarEpic(){
   if(cache.epic)return mostrar(cache.epic,'Nenhum jogo grátis na Epic agora.');
@@ -95,7 +101,7 @@ async function carregarEpic(){
         titulo:e.title,
         descricao:atual?'Grátis pra resgatar e ficar pra sempre na sua conta.':'Em breve grátis. Fica de olho!',
         imagem:img?img.url:'',
-        preco:atual?'Grátis':'Em breve',
+        preco:atual?'R$ 0,00':'Em breve',
         precoAntigo:tp.originalPrice?fmt(tp.originalPrice):'',
         fim:oferta?oferta.endDate:null,
         link:'https://store.epicgames.com/pt-BR/p/'+slug,
@@ -111,24 +117,40 @@ async function carregarSteam(){
   try{
     const u='https://www.cheapshark.com/api/1.0/deals?storeID=1&upperPrice=10&pageSize=20&sortBy=Savings';
     const d=await(await fetch(u)).json();
-    cache.steam=d.filter(j=>parseFloat(j.savings)>=80).map(j=>({
-      titulo:j.title,
-      descricao:'Promoção na Steam com '+Math.round(parseFloat(j.savings))+'% de desconto.',
-      imagem:j.thumb||'',
-      preco:'US$ '+j.salePrice,
-      precoAntigo:'US$ '+j.normalPrice,
-      fim:null,
-      link:'https://www.cheapshark.com/redirect?dealID='+j.dealID,
-      selo:Math.round(parseFloat(j.savings))+'% OFF'
-    }));
+    const top=d.filter(j=>parseFloat(j.savings)>=80&&j.steamAppID).slice(0,12);
+    cache.steam=[];
+    for(const j of top){
+      let preco='',antigo='';
+      try{
+        const r=await(await fetch('https://store.steampowered.com/api/appdetails?appids='+j.steamAppID+'&cc=BR&filters=price_overview')).json();
+        const p=r[j.steamAppID]&&r[j.steamAppID].data&&r[j.steamAppID].data.price_overview;
+        if(p){preco=p.final_formatted||'R$ 0,00';antigo=p.initial_formatted||'';}
+      }catch(e){}
+      if(!preco)continue;
+      cache.steam.push({
+        titulo:j.title,
+        descricao:'Promoção na Steam com '+Math.round(parseFloat(j.savings))+'% de desconto.',
+        imagem:j.thumb||'',preco:preco,precoAntigo:antigo,fim:null,
+        link:'https://www.cheapshark.com/redirect?dealID='+j.dealID,
+        selo:Math.round(parseFloat(j.savings))+'% OFF'
+      });
+    }
   }catch(e){cache.steam=[];}
   mostrar(cache.steam,'Não consegui falar com a Steam agora. Tenta de novo daqui a pouco.');
 }
 const carregadores={play:carregarPlay,epic:carregarEpic,steam:carregarSteam};
-document.querySelectorAll('nav button').forEach(b=>{
+document.querySelectorAll('nav:not(#subabas) button').forEach(b=>{
   b.addEventListener('click',()=>{
-    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('ativo'));
-    b.classList.add('ativo');aba=b.dataset.aba;carregadores[aba]();
+    document.querySelectorAll('nav:not(#subabas) button').forEach(x=>x.classList.remove('ativo'));
+    b.classList.add('ativo');aba=b.dataset.aba;
+    document.getElementById('subabas').style.display=aba==='play'?'flex':'none';
+    carregadores[aba]();
+  });
+});
+document.querySelectorAll('#subabas button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('#subabas button').forEach(x=>x.classList.remove('ativo'));
+    b.classList.add('ativo');sub=b.dataset.sub;carregarPlay();
   });
 });
 carregarPlay();

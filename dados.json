@@ -1,52 +1,57 @@
 {
-  "atualizado_em": "2026-12-20T04:25:00-03:00",
+  "atualizado_em": "2026-12-20T04:35:00-03:00",
   "administrador": "Muse (HenLu Software)",
   "regra": "Play Store: só jogo pago que ficou grátis ou entrou em promoção por tempo limitado. Jogo grátis de nascença não entra.",
   "play_store": [
     {
       "titulo": "Evertale",
       "descricao": "RPG de capturar monstros, mais de 180 criaturas. Era pago e está grátis por tempo limitado.",
-      "preco": "Grátis",
-      "precoAntigo": "US$ 0,99",
+      "preco": "R$ 0,00",
+      "precoAntigo": "R$ 0,99",
       "link": "https://play.google.com/store/apps/details?id=com.zigzagame.evertale",
       "fim": "2026-12-22T23:59:00-03:00",
-      "selo": "Pago que ficou grátis"
+      "selo": "Pago que ficou grátis",
+      "tipo": "gratis"
     },
     {
       "titulo": "Defense Legend 4 HD: Sci-fi TD",
       "descricao": "Defesa de torre futurista. Era pago e está grátis por tempo limitado.",
-      "preco": "Grátis",
-      "precoAntigo": "US$ 1,99",
+      "preco": "R$ 0,00",
+      "precoAntigo": "R$ 1,99",
       "link": "https://play.google.com/store/apps/details?id=com.Gcenter.Defenselegend4.HD.TowerDefense.TD",
       "fim": "2026-12-24T23:59:00-03:00",
-      "selo": "Pago que ficou grátis"
+      "selo": "Pago que ficou grátis",
+      "tipo": "gratis"
     },
     {
       "titulo": "King of Defense 2: TD Premium",
       "descricao": "Versão premium do defesa de torre, com heróis e feras. Era pago e está grátis por tempo limitado.",
-      "preco": "Grátis",
-      "precoAntigo": "US$ 2,89",
+      "preco": "R$ 0,00",
+      "precoAntigo": "R$ 2,89",
       "link": "https://play.google.com/store/apps/details?id=com.Gcenter.KingofDefense2.towerdefense.TD.premium",
       "fim": "2026-12-30T23:59:00-03:00",
-      "selo": "Pago que ficou grátis"
+      "selo": "Pago que ficou grátis",
+      "tipo": "gratis"
     },
     {
       "titulo": "SciFi Survivor Premium",
       "descricao": "Sobrevivência futurista contra hordas, versão premium sem anúncios. Era pago e está grátis por tempo limitado.",
-      "preco": "Grátis",
-      "precoAntigo": "US$ 0,99",
+      "preco": "R$ 0,00",
+      "precoAntigo": "R$ 0,99",
       "link": "https://play.google.com/store/apps/details?id=com.Gcenter.SciFi.Survivor.io.Firenow.premium",
       "fim": "2026-12-30T23:59:00-03:00",
-      "selo": "Pago que ficou grátis"
+      "selo": "Pago que ficou grátis",
+      "tipo": "gratis"
     },
     {
       "titulo": "Wreckfest - Demolition Racing",
       "descricao": "Corrida de demolição pesada, jogo grande de console no celular. Entrou em promoção forte por tempo limitado.",
       "preco": "R$ 0,49",
-      "precoAntigo": "US$ 10,99",
+      "precoAntigo": "R$ 29,99",
       "link": "https://play.google.com/store/apps/details?id=com.hg.wreckfest",
       "fim": null,
-      "selo": "Promoção por tempo limitado"
+      "selo": "Promoção por tempo limitado",
+      "tipo": "promocao"
     }
   ],
   "avisos": [
