@@ -39,10 +39,6 @@
   <button data-aba="epic">Epic Games</button>
   <button data-aba="steam">Steam</button>
 </nav>
-<nav id="subabas" style="padding-top:0">
-  <button data-sub="gratis" class="ativo">Grátis na promoção</button>
-  <button data-sub="promocao">Em promoção</button>
-</nav>
 <main id="lista"><div class="vazio">Carregando…</div></main>
 <footer>HenLu Software · Inovação que conecta pessoas<br>Confira sempre o preço final na loja antes de baixar.</footer>
 <script>
@@ -75,8 +71,8 @@ async function carregarPlay(){
       cache.play=d.play_store||[];
     }catch(e){cache.play=[];}
   }
-  const jogos=cache.play.filter(j=>(j.tipo||'gratis')===sub);
-  mostrar(jogos,sub==='gratis'?'Nenhum jogo pago grátis agora. O administrador está de olho.':'Nenhuma promoção agora. O administrador está de olho.');
+  const jogos=cache.play;
+  mostrar(jogos,'Nada por aqui agora. O administrador está de olho.');
 }
 async function carregarEpic(){
   if(cache.epic)return mostrar(cache.epic,'Nenhum jogo grátis na Epic agora.');
@@ -143,15 +139,9 @@ document.querySelectorAll('nav:not(#subabas) button').forEach(b=>{
   b.addEventListener('click',()=>{
     document.querySelectorAll('nav:not(#subabas) button').forEach(x=>x.classList.remove('ativo'));
     b.classList.add('ativo');aba=b.dataset.aba;
-    document.getElementById('subabas').style.display=aba==='play'?'flex':'none';
     carregadores[aba]();
   });
 });
-document.querySelectorAll('#subabas button').forEach(b=>{
-  b.addEventListener('click',()=>{
-    document.querySelectorAll('#subabas button').forEach(x=>x.classList.remove('ativo'));
-    b.classList.add('ativo');sub=b.dataset.sub;carregarPlay();
-  });
 });
 carregarPlay();
 </script>
