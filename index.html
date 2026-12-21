@@ -130,20 +130,31 @@ async function carregarEpic(){
   }catch(e){cache.epic=await epicReserva();}
   mostrar(cache.epic,'Não consegui falar com a Epic agora. Tenta de novo daqui a pouco.');
 }
+async function steamReserva(){
+  try{
+    const d=await(await fetch('dados.json?v='+Date.now())).json();
+    return (d.steam||[]).filter(j=>!j.fim||new Date(j.fim)>new Date());
+  }catch(e){return[];}
+}
 async function carregarSteam(){
   if(cache.steam)return mostrar(cache.steam,'Nenhuma promoção forte na Steam agora.');
   lista.innerHTML='<div class="vazio">O robozinho está olhando a Steam…</div>';
+  // Lista conferida pelo administrador (preços em R$ da loja brasileira).
+  // A busca ao vivo abaixo só acrescenta; se ela falhar, a lista conferida fica.
+  cache.steam=await steamReserva();
+  if(!cache.steam.length)cache.steam=[{
+    titulo:'The Holiday Express',
+    descricao:'Grátis pra resgatar e ficar pra sempre na sua conta. Resgate até 04/01 às 15h (horário de Brasília). Trem de brinquedo de Natal; não precisa do Train Simulator.',
+    imagem:'',preco:'R$ 0,00',precoAntigo:'R$ 13,99',fim:'2027-01-04T15:00:00-03:00',
+    link:'https://store.steampowered.com/app/222621',selo:'Grátis agora'
+  }].filter(j=>new Date(j.fim)>new Date());
   try{
     const u='https://www.cheapshark.com/api/1.0/deals?storeID=1&upperPrice=10&pageSize=20&sortBy=Savings';
     const d=await(await fetch(u)).json();
     const top=d.filter(j=>parseFloat(j.savings)>=80&&j.steamAppID&&j.steamAppID!=='222621').slice(0,12);
-    cache.steam=[{
-      titulo:'The Holiday Express',
-      descricao:'Grátis pra resgatar e ficar pra sempre na sua conta. Resgate até 04/01 às 15h (horário de Brasília). Trem de brinquedo de Natal; não precisa do Train Simulator.',
-      imagem:'',preco:'R$ 0,00',precoAntigo:'R$ 13,99',fim:'2027-01-04T15:00:00-03:00',
-      link:'https://store.steampowered.com/app/222621',selo:'Grátis agora'
-    }].filter(j=>new Date(j.fim)>new Date());
     for(const j of top){
+      const link='https://store.steampowered.com/app/'+j.steamAppID;
+      if(cache.steam.some(x=>x.link===link))continue;
       let preco='',antigo='',desconto=0,finalCent=null;
       try{
         const r=await(await fetch('https://store.steampowered.com/api/appdetails?appids='+j.steamAppID+'&cc=BR&filters=price_overview')).json();
@@ -155,11 +166,11 @@ async function carregarSteam(){
         titulo:j.title,
         descricao:'Promoção na Steam com '+desconto+'% de desconto.',
         imagem:j.thumb||'',preco:preco,precoAntigo:antigo,fim:null,
-        link:'https://store.steampowered.com/app/'+j.steamAppID,
+        link:link,
         selo:desconto+'% OFF'
       });
     }
-  }catch(e){if(!cache.steam)cache.steam=[];}
+  }catch(e){}
   mostrar(cache.steam,'Não consegui falar com a Steam agora. Tenta de novo daqui a pouco.');
 }
 const carregadores={play:carregarPlay,epic:carregarEpic,steam:carregarSteam};
