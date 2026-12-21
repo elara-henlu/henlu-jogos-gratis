@@ -1,15 +1,15 @@
 {
-  "atualizado_em": "2026-12-20T20:42:00-03:00",
+  "atualizado_em": "2026-12-21T09:39:00-03:00",
   "administrador": "Muse (HenLu Software)",
   "regra": "Play Store: só jogo pago que ficou grátis ou entrou em promoção por tempo limitado. Jogo grátis de nascença não entra.",
   "play_store": [
     {
       "titulo": "Evertale",
-      "descricao": "RPG de capturar monstros, mais de 180 criaturas. Era pago e está grátis por tempo limitado.",
+      "descricao": "RPG de capturar monstros, mais de 180 criaturas. Era pago e está grátis por tempo limitado — termina hoje, 21/12 às 20:59!",
       "preco": "R$ 0,00",
       "precoAntigo": "R$ 0,99",
       "link": "https://play.google.com/store/apps/details?id=com.zigzagame.evertale",
-      "fim": "2026-12-22T23:59:00-03:00",
+      "fim": "2026-12-21T20:59:00-03:00",
       "selo": "Pago que ficou grátis",
       "tipo": "gratis"
     },
@@ -19,9 +19,49 @@
       "preco": "R$ 0,00",
       "precoAntigo": "R$ 8,99",
       "link": "https://play.google.com/store/apps/details?id=com.Gcenter.Defenselegend4.HD.TowerDefense.TD",
-      "fim": "2026-12-24T23:59:00-03:00",
+      "fim": "2026-12-23T20:59:00-03:00",
       "selo": "Pago que ficou grátis",
       "tipo": "gratis"
+    },
+    {
+      "titulo": "Avalar: Raid of Shadow Premium",
+      "descricao": "RPG de ação de fantasia sombria com esquadrões e PvP. Era pago e está grátis por tempo limitado.",
+      "preco": "R$ 0,00",
+      "precoAntigo": "R$ 5,49",
+      "link": "https://play.google.com/store/apps/details?id=com.vtwo.athree.epl.gp",
+      "fim": "2026-12-23T20:59:00-03:00",
+      "selo": "Pago que ficou grátis",
+      "tipo": "gratis"
+    },
+    {
+      "titulo": "Defense Legend 3 Premium",
+      "descricao": "Defesa de torre contra máquinas, com torres e heróis. Era pago e está grátis por tempo limitado.",
+      "preco": "R$ 0,00",
+      "precoAntigo": "R$ 4,99",
+      "link": "https://play.google.com/store/apps/details?id=com.JoyUp.Defense.Legend3.Premium",
+      "fim": "2026-12-23T20:59:00-03:00",
+      "selo": "Pago que ficou grátis",
+      "tipo": "gratis"
+    },
+    {
+      "titulo": "Undead Slayer: Offline Premium",
+      "descricao": "RPG de sobrevivência contra hordas de mortos-vivos, offline. Era pago e está grátis por tempo limitado.",
+      "precoAntigo": "R$ 5,49",
+      "preco": "R$ 0,00",
+      "link": "https://play.google.com/store/apps/details?id=com.undeadslayer.afour.epl.gp",
+      "fim": "2026-12-25T20:59:00-03:00",
+      "tipo": "gratis",
+      "selo": "Pago que ficou grátis"
+    },
+    {
+      "titulo": "King of Defense Premium",
+      "descricao": "Defesa de torre premium, herói e mascote liberados. Era pago e está grátis por tempo limitado.",
+      "precoAntigo": "R$ 13,99",
+      "preco": "R$ 0,00",
+      "link": "https://play.google.com/store/apps/details?id=com.gcenter.kingofdefense.merge.tower.td",
+      "fim": "2026-12-29T20:59:00-03:00",
+      "tipo": "gratis",
+      "selo": "Pago que ficou grátis"
     },
     {
       "titulo": "King of Defense 2: TD Premium",
@@ -29,7 +69,7 @@
       "preco": "R$ 0,00",
       "precoAntigo": "R$ 14,99",
       "link": "https://play.google.com/store/apps/details?id=com.Gcenter.KingofDefense2.towerdefense.TD.premium",
-      "fim": "2026-12-30T23:59:00-03:00",
+      "fim": "2026-12-29T20:59:00-03:00",
       "selo": "Pago que ficou grátis",
       "tipo": "gratis"
     },
@@ -39,29 +79,9 @@
       "preco": "R$ 0,00",
       "precoAntigo": "R$ 4,89",
       "link": "https://play.google.com/store/apps/details?id=com.Gcenter.SciFi.Survivor.io.Firenow.premium",
-      "fim": "2026-12-30T23:59:00-03:00",
+      "fim": "2026-12-29T20:59:00-03:00",
       "selo": "Pago que ficou grátis",
       "tipo": "gratis"
-    },
-    {
-      "titulo": "King of Defense Premium",
-      "descricao": "Defesa de torre premium, herói e mascote liberados. Era pago e está grátis por tempo limitado.",
-      "precoAntigo": "R$ 13,99",
-      "preco": "R$ 0,00",
-      "link": "https://play.google.com/store/apps/details?id=com.gcenter.kingofdefense.merge.tower.td",
-      "fim": "2026-12-29T23:59:00-03:00",
-      "tipo": "gratis",
-      "selo": "Pago que ficou grátis"
-    },
-    {
-      "titulo": "Undead Slayer: Offline Premium",
-      "descricao": "RPG de sobrevivência contra hordas de mortos-vivos, offline. Era pago e está grátis por tempo limitado.",
-      "precoAntigo": "R$ 5,49",
-      "preco": "R$ 0,00",
-      "link": "https://play.google.com/store/apps/details?id=com.undeadslayer.afour.epl.gp",
-      "fim": null,
-      "tipo": "gratis",
-      "selo": "Pago que ficou grátis"
     },
     {
       "titulo": "Wreckfest - Demolition Racing",
@@ -69,7 +89,7 @@
       "preco": "R$ 0,49",
       "precoAntigo": "R$ 29,99",
       "link": "https://play.google.com/store/apps/details?id=com.hg.wreckfest",
-      "fim": null,
+      "fim": "2026-12-30T20:59:00-03:00",
       "selo": "Promoção por tempo limitado",
       "tipo": "promocao"
     },
@@ -79,7 +99,7 @@
       "precoAntigo": "R$ 29,99",
       "preco": "R$ 0,49",
       "link": "https://play.google.com/store/apps/details?id=com.dotemu.titanquest",
-      "fim": "2026-12-30T23:59:00-03:00",
+      "fim": "2026-12-30T20:59:00-03:00",
       "tipo": "promocao",
       "selo": "Promoção por tempo limitado"
     },
@@ -89,9 +109,39 @@
       "precoAntigo": "R$ 29,99",
       "preco": "R$ 0,49",
       "link": "https://play.google.com/store/apps/details?id=com.hg.chickenpolice",
-      "fim": "2026-12-30T23:59:00-03:00",
+      "fim": "2026-12-30T20:59:00-03:00",
       "tipo": "promocao",
       "selo": "Promoção por tempo limitado"
+    },
+    {
+      "titulo": "Townsmen Premium",
+      "descricao": "Construção e gestão de cidade medieval. Entrou em promoção por tempo limitado.",
+      "preco": "R$ 0,49",
+      "precoAntigo": "R$ 1,99",
+      "link": "https://play.google.com/store/apps/details?id=com.hg.townsmen7",
+      "fim": "2026-12-30T20:59:00-03:00",
+      "selo": "Promoção por tempo limitado",
+      "tipo": "promocao"
+    },
+    {
+      "titulo": "Idle Goblin Valley Premium",
+      "descricao": "Jogo idle de administrar uma vila de goblins. Era pago e está grátis por tempo limitado.",
+      "preco": "R$ 0,00",
+      "precoAntigo": "R$ 4,99",
+      "link": "https://play.google.com/store/apps/details?id=com.unimob.goblin.idlelife.premium",
+      "fim": "2026-12-31T20:59:00-03:00",
+      "selo": "Pago que ficou grátis",
+      "tipo": "gratis"
+    },
+    {
+      "titulo": "Food Fever Premium: Restaurant",
+      "descricao": "Jogo idle de administrar restaurante. Era pago e está grátis por tempo limitado.",
+      "preco": "R$ 0,00",
+      "precoAntigo": "R$ 1,39",
+      "link": "https://play.google.com/store/apps/details?id=com.unimob.foodfever.premium",
+      "fim": "2026-12-31T20:59:00-03:00",
+      "selo": "Pago que ficou grátis",
+      "tipo": "gratis"
     }
   ],
   "epic": [
