@@ -82,6 +82,12 @@ async function carregarPlay(){
   const jogos=cache.play;
   mostrar(jogos,'Nada por aqui agora. O administrador está de olho.');
 }
+async function epicReserva(){
+  try{
+    const d=await(await fetch('dados.json?v='+Date.now())).json();
+    return (d.epic||[]).filter(j=>!j.fim||new Date(j.fim)>new Date());
+  }catch(e){return[];}
+}
 async function carregarEpic(){
   if(cache.epic)return mostrar(cache.epic,'Nenhum jogo grátis na Epic agora.');
   lista.innerHTML='<div class="vazio">O robozinho está olhando a Epic…</div>';
@@ -112,7 +118,16 @@ async function carregarEpic(){
         selo:atual?'Grátis agora':'Próximo'
       };
     });
-  }catch(e){cache.epic=[];}
+    const reserva=await epicReserva();
+    if(cache.epic.length){
+      cache.epic.forEach(j=>{
+        if(!j.precoAntigo){
+          const r=reserva.find(x=>x.titulo===j.titulo);
+          if(r&&r.precoAntigo)j.precoAntigo=r.precoAntigo;
+        }
+      });
+    }else cache.epic=reserva;
+  }catch(e){cache.epic=await epicReserva();}
   mostrar(cache.epic,'Não consegui falar com a Epic agora. Tenta de novo daqui a pouco.');
 }
 async function carregarSteam(){

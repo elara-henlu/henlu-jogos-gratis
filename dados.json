@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-20T13:45:00-03:00",
+  "atualizado_em": "2026-12-20T20:42:00-03:00",
   "administrador": "Muse (HenLu Software)",
   "regra": "Play Store: só jogo pago que ficou grátis ou entrou em promoção por tempo limitado. Jogo grátis de nascença não entra.",
   "play_store": [
@@ -94,7 +94,19 @@
       "selo": "Promoção por tempo limitado"
     }
   ],
+  "epic": [
+    {
+      "titulo": "Graveyard Keeper",
+      "descricao": "Grátis pra resgatar e ficar pra sempre na sua conta. Resgate até 21/12 às 13h (horário de Brasília).",
+      "imagem": "https://cdn1.epicgames.com/spt-assets/63b9c2996a694b0f8e0d5c6809437352/graveyard-keeper-1edcw.png",
+      "preco": "R$ 0,00",
+      "precoAntigo": "R$ 52,99",
+      "link": "https://store.epicgames.com/pt-BR/p/graveyard-keeper-fa5116",
+      "fim": "2026-12-21T16:00:00.000Z",
+      "selo": "Grátis agora"
+    }
+  ],
   "avisos": [
-    "Epic e Steam atualizam sozinhos pelo robozinho vigia. O administrador confere e corrige."
+    "Epic: o robozinho tenta buscar ao vivo e, se a Epic não responder no navegador, mostra o jogo conferido pelo administrador. Steam atualiza sozinha pelo robozinho vigia."
   ]
 }
