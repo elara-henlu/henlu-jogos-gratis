@@ -121,16 +121,21 @@ async function carregarSteam(){
   try{
     const u='https://www.cheapshark.com/api/1.0/deals?storeID=1&upperPrice=10&pageSize=20&sortBy=Savings';
     const d=await(await fetch(u)).json();
-    const top=d.filter(j=>parseFloat(j.savings)>=80&&j.steamAppID).slice(0,12);
-    cache.steam=[];
+    const top=d.filter(j=>parseFloat(j.savings)>=80&&j.steamAppID&&j.steamAppID!=='222621').slice(0,12);
+    cache.steam=[{
+      titulo:'The Holiday Express',
+      descricao:'Grátis pra resgatar e ficar pra sempre na sua conta. Resgate até 04/01 às 15h (horário de Brasília). Trem de brinquedo de Natal; não precisa do Train Simulator.',
+      imagem:'',preco:'R$ 0,00',precoAntigo:'R$ 13,99',fim:'2027-01-04T15:00:00-03:00',
+      link:'https://store.steampowered.com/app/222621',selo:'Grátis agora'
+    }].filter(j=>new Date(j.fim)>new Date());
     for(const j of top){
-      let preco='',antigo='',desconto=0;
+      let preco='',antigo='',desconto=0,finalCent=null;
       try{
         const r=await(await fetch('https://store.steampowered.com/api/appdetails?appids='+j.steamAppID+'&cc=BR&filters=price_overview')).json();
         const p=r[j.steamAppID]&&r[j.steamAppID].data&&r[j.steamAppID].data.price_overview;
-        if(p){preco=p.final_formatted||'R$ 0,00';antigo=p.initial_formatted||'';desconto=p.discount_percent||0;}
+        if(p){desconto=p.discount_percent||0;finalCent=p.final;preco=(desconto>=100||p.final===0)?'R$ 0,00':(p.final_formatted||'');antigo=p.initial_formatted||'';}
       }catch(e){}
-      if(!preco)continue;
+      if(!preco||desconto<80||(finalCent!==null&&finalCent>3000))continue;
       cache.steam.push({
         titulo:j.title,
         descricao:'Promoção na Steam com '+desconto+'% de desconto.',
@@ -139,7 +144,7 @@ async function carregarSteam(){
         selo:desconto+'% OFF'
       });
     }
-  }catch(e){cache.steam=[];}
+  }catch(e){if(!cache.steam)cache.steam=[];}
   mostrar(cache.steam,'Não consegui falar com a Steam agora. Tenta de novo daqui a pouco.');
 }
 const carregadores={play:carregarPlay,epic:carregarEpic,steam:carregarSteam};
